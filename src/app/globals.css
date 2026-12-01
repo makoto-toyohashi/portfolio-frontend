@@ -1,4 +1,80 @@
+
 @import "tailwindcss";
-:root { color-scheme: dark; }
-body { background: #080e19; color: #f1f5f9; font-family: Arial, "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; }
-a:focus-visible, button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 4px; }
+
+/* ========================================
+   グローバル設定
+   ======================================== */
+
+:root {
+  color-scheme: dark;
+}
+
+/* ========================================
+   基本レイアウト
+   ======================================== */
+
+body {
+  background: #080e19;
+  color: #f1f5f9;
+  font-family:
+    Arial,
+    "Hiragino Kaku Gothic ProN",
+    Meiryo,
+    sans-serif;
+}
+
+/* ========================================
+   アクセシビリティ
+   ======================================== */
+
+/* キーボード操作時のフォーカス表示 */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 4px;
+}
+
+/* ========================================
+   サイトローディングアニメーション
+   ======================================== */
+
+/**
+ * ブランドアイコンの明滅アニメーション。
+ * 透明度と拡大率を変化させ、
+ * ローディング中の動きを表現する。
+ */
+@keyframes site-loader-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scale(0.96);
+  }
+}
+
+/* ローディング画面のブランドアイコン */
+.site-loader-brand svg {
+  animation: site-loader-pulse 1.5s ease-in-out infinite;
+
+  filter: drop-shadow(
+    0 0 16px rgba(56, 189, 248, 0.4)
+  );
+}
+
+/* ========================================
+   アニメーション軽減設定
+   ======================================== */
+
+/**
+ * OSやブラウザでアニメーションの軽減が
+ * 設定されている場合は、ロゴの動きを停止する。
+ */
+@media (prefers-reduced-motion: reduce) {
+  .site-loader-brand svg {
+    animation: none;
+  }
+}
