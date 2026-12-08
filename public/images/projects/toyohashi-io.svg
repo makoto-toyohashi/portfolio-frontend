@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#f0e7fc"/><stop offset="1" stop-color="#fcebf3"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><circle cx="130" cy="110" r="85" fill="#d9c7f3"/><circle cx="690" cy="490" r="100" fill="#f4c5dc"/><text x="400" y="310" text-anchor="middle" font-family="sans-serif" font-size="54" fill="#59416e" font-weight="bold">TOYOHASHI.io</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="527" viewBox="0 0 830 527">
+<title>Makoto Toyohashi — Engineer portfolio</title>
+<defs><linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#faedf3"/><stop offset="1" stop-color="#f2eefb"/></linearGradient></defs>
+<rect width="830" height="527" fill="#fdfcfd"/>
+<g stroke="#ddd3e6" stroke-width="1"><path d="M364 97h30M449 97h30"/></g>
+<path d="M421 88Q424 96 432 99Q424 102 421 110Q418 102 410 99Q418 96 421 88Z" fill="#b69bd9"/>
+<g font-family="Arial, 'Noto Sans JP', sans-serif" text-anchor="middle">
+<text x="421" y="151" font-size="14" letter-spacing="1.3" fill="#79628e">Engineer</text>
+<text x="421" y="242" font-size="74" font-weight="700" letter-spacing="-2.5" fill="#382e42" textLength="620" lengthAdjust="spacingAndGlyphs">Makoto Toyohashi<tspan fill="#c18bb5">.</tspan></text>
+<g font-size="14" fill="#776d80" font-family="'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif"><text x="421" y="294">ITエンジニアの豊橋 真です。</text><text x="421" y="322">仕事のことや、個人で作ったものをまとめています。</text></g>
+<rect x="285" y="359" width="137" height="45" rx="7" fill="#7950a3"/>
+<rect x="434" y="359" width="124" height="45" rx="7" fill="#fff" stroke="#d9cfe3"/>
+<text x="344" y="387" font-size="14" font-weight="700" fill="#fff">About me</text><text x="483" y="387" font-size="14" fill="#79558f">Projects</text>
+</g>
+<g fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M388 386l7-7m-6 0h6v6" stroke="#fff"/><path d="M524 386l7-7m-6 0h6v6" stroke="#79558f"/></g>
+<path d="M0 482L249 492L830 465V527H0Z" fill="url(#wave)"/>
+</svg>
