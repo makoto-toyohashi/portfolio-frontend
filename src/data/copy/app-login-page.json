@@ -3,5 +3,15 @@
   "text002": "アカウントにログイン",
   "text003": "ログイン",
   "text004": "新規アカウント登録",
-  "text005": "OAuth 2.0 / OpenID Connect · Universal Login"
+  "text005": "OAuth 2.0 / OpenID Connect · Universal Login",
+  "noticeTitle": "ご利用にあたって",
+  "privacyNotice": "本サイトは個人開発のポートフォリオサイトです。本名や普段使用しているメールアドレスなど、個人情報の登録はお控えください。",
+  "deletionNotice": "登録されたアカウント情報や個人データは定期的な削除の対象となります。あらかじめご了承ください。",
+  "demoNotice": "機能をお試しになる場合は、テストアカウントをご利用ください。",
+  "demoLogin": "テストアカウントでログイン",
+  "separator": "または",
+  "demoHelp": "公開テスト用の認証情報を使用してください。入力した内容は他の利用者と共有される可能性があるため、個人情報は入力しないでください。",
+  "demoUnavailable": "テストアカウントは現在準備中です。",
+  "demoEmailLabel": "テスト用メールアドレス",
+  "demoPasswordLabel": "テスト用パスワード"
 }
