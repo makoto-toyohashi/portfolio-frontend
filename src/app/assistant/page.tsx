@@ -19,7 +19,7 @@ export default async function AssistantPage() {
       ) : (
         <section className="rounded-2xl border border-[#e8dcef] bg-white p-6">
           <p className="mb-4 text-sm">{copy.text003}</p>
-          <a href="/auth/login?returnTo=%2Fassistant" className="text-violet-700 hover:underline">{copy.text004}</a>
+          <a href="/login" className="text-violet-700 hover:underline">{copy.text004}</a>
         </section>
       )}
     </div>
