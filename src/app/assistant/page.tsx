@@ -2,6 +2,7 @@
 import copy from "@/data/copy/app-assistant-page.json";
 import { PageHeading } from "@/components/ui/page-heading";
 import { auth0 } from "@/lib/auth0";
+import Link from "next/link";
 import { ChatPanel } from "@/components/ai/chat/chat-panel";
 import { AnalysisPanel } from "@/components/ai/analysis/analysis-panel";
 
@@ -19,7 +20,12 @@ export default async function AssistantPage() {
       ) : (
         <section className="rounded-2xl border border-[#e8dcef] bg-white p-6">
           <p className="mb-4 text-sm">{copy.text003}</p>
-          <a href="/login" className="text-violet-700 hover:underline">{copy.text004}</a>
+          <Link
+            href="/login"
+            className="text-violet-700 hover:underline"
+          >
+            ログインする
+          </Link>
         </section>
       )}
     </div>
