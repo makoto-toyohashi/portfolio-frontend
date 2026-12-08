@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -71,7 +70,7 @@ export default function RootLayout({
 
         <main
           id="main"
-          className="mx-auto w-full max-w-6xl flex-1 px-6 py-14"
+          className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 sm:px-8 sm:py-8"
         >
           {children}
         </main>

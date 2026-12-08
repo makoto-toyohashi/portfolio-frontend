@@ -1,4 +1,5 @@
 
+import copy from "@/data/copy/components-github-contribution-graph.json";
 import type { ContributionResponse } from "@/types/github";
 
 /* =========================================================
@@ -35,11 +36,11 @@ type ContributionStat = {
 
 /** 活動レベルごとの表示色 */
 const CONTRIBUTION_COLORS: Record<string, string> = {
-  NONE: "#263244",
-  FIRST_QUARTILE: "#0e4429",
-  SECOND_QUARTILE: "#006d32",
-  THIRD_QUARTILE: "#26a641",
-  FOURTH_QUARTILE: "#39d353",
+  NONE: "#f1eaf8",
+  FIRST_QUARTILE: "#dfcdf7",
+  SECOND_QUARTILE: "#c4a7ee",
+  THIRD_QUARTILE: "#a17bdc",
+  FOURTH_QUARTILE: "#7951b7",
 };
 
 /** カレンダーの描画設定 */
@@ -56,9 +57,9 @@ const CALENDAR_LAYOUT = {
 
 /** 曜日ラベル */
 const WEEKDAY_LABELS = [
-  { day: 1, label: "Mon" },
-  { day: 3, label: "Wed" },
-  { day: 5, label: "Fri" },
+  { day: 1, label: copy.text001 },
+  { day: 3, label: copy.text002 },
+  { day: 5, label: copy.text003 },
 ] as const;
 
 /* =========================================================
@@ -135,29 +136,29 @@ function createContributionStats(
 ): ContributionStat[] {
   return [
     {
-      label: "年間活動数",
+      label: copy.text004,
       value: data.totalContributions,
-      unit: "件",
+      unit: copy.text005,
     },
     {
-      label: "今月の活動数",
+      label: copy.text006,
       value: data.monthlyContributions,
-      unit: "件",
+      unit: copy.text005,
     },
     {
-      label: "活動日数",
+      label: copy.text007,
       value: data.activeDays,
-      unit: "日",
+      unit: copy.text008,
     },
     {
-      label: "連続活動",
+      label: copy.text009,
       value: data.currentStreak,
-      unit: "日",
+      unit: copy.text008,
     },
     {
-      label: "最長連続活動",
+      label: copy.text010,
       value: data.longestStreak,
-      unit: "日",
+      unit: copy.text008,
     },
   ];
 }
@@ -183,13 +184,13 @@ function ContributionHeader({
       <div>
         <h2
           id="github-heading"
-          className="text-xl font-semibold text-white"
+          className="text-xl font-semibold text-[#44344f]"
         >
-          GitHub Contributions
+          {copy.text011}
         </h2>
 
-        <p className="mt-1 text-sm text-slate-400">
-          過去1年間の開発活動
+        <p className="mt-1 text-sm text-slate-600">
+          {copy.text012}
         </p>
       </div>
 
@@ -197,7 +198,7 @@ function ContributionHeader({
         href={profileUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-sm text-sky-400 hover:underline"
+        className="text-sm text-violet-700 hover:underline"
       >
         {`@${username} ↗`}
       </a>
@@ -326,7 +327,7 @@ function ContributionCalendar({
     <div
       className="overflow-x-auto pb-2"
       tabIndex={0}
-      aria-label="活動カレンダー（横スクロール可能）"
+      aria-label={copy.text013}
     >
       <svg
         width={width}
@@ -360,8 +361,8 @@ function ContributionCalendar({
  */
 function ContributionLegend() {
   return (
-    <div className="flex items-center justify-end gap-1 text-xs text-slate-400">
-      <span>Less</span>
+    <div className="flex items-center justify-end gap-1 text-xs text-slate-600">
+      <span>{copy.text014}</span>
 
       {Object.entries(CONTRIBUTION_COLORS).map(
         ([level, color]) => (
@@ -373,7 +374,7 @@ function ContributionLegend() {
         ),
       )}
 
-      <span>More</span>
+      <span>{copy.text015}</span>
     </div>
   );
 }
@@ -391,15 +392,15 @@ function ContributionStatCard({
   unit,
 }: ContributionStat) {
   return (
-    <div className="rounded-xl border border-white/10 bg-slate-950/50 p-3">
-      <p className="text-xs text-slate-400">
+    <div className="rounded-xl border border-[#e8dcef] bg-white/50 p-3">
+      <p className="text-xs text-slate-600">
         {label}
       </p>
 
-      <p className="mt-1 text-xl font-semibold tabular-nums text-white">
+      <p className="mt-1 text-xl font-semibold tabular-nums text-[#44344f]">
         {value.toLocaleString("ja-JP")}
 
-        <span className="ml-1 text-xs text-slate-400">
+        <span className="ml-1 text-xs text-slate-600">
           {unit}
         </span>
       </p>
@@ -445,7 +446,7 @@ export function ContributionGraph({
   return (
     <section
       aria-labelledby="github-heading"
-      className="space-y-5 rounded-2xl border border-white/10 bg-slate-900 p-4 sm:p-6"
+      className="space-y-5 rounded-2xl border border-[#e8dcef] bg-white p-4 sm:p-6"
     >
       <ContributionHeader
         username={data.username}
@@ -462,7 +463,7 @@ export function ContributionGraph({
         data={data}
       />
 
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-slate-600">
         {`最終取得: ${formatDateTime(data.fetchedAt)} (JST)`}
       </p>
     </section>

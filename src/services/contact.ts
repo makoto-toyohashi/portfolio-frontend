@@ -1,4 +1,5 @@
 
+import copy from "@/data/copy/services-contact.json";
 import {
   contactConfig,
   type ContactMode,
@@ -24,7 +25,7 @@ export async function submitContact(
       return submitProductionContact(data);
 
     default:
-      throw new Error("無効な動作モードです。");
+      throw new Error(copy.text001);
   }
 }
 
@@ -39,7 +40,7 @@ async function submitDemoContact(): Promise<ContactResponse> {
 
   return {
     success: true,
-    message: "デモ処理が正常に完了しました。",
+    message: copy.text002,
   };
 }
 
@@ -51,7 +52,7 @@ async function submitProductionContact(
 ): Promise<ContactResponse> {
   if (!contactConfig.productionEnabled) {
     throw new Error(
-      "お問い合わせ機能は準備中です。"
+      copy.text003
     );
   }
 
@@ -60,7 +61,7 @@ async function submitProductionContact(
     !contactConfig.acceptingProjects
   ) {
     throw new Error(
-      "現在、新規案件は受け付けておりません。"
+      copy.text004
     );
   }
 
@@ -79,7 +80,7 @@ async function submitProductionContact(
 
   if (!response.ok) {
     throw new Error(
-      "お問い合わせの送信に失敗しました。"
+      copy.text005
     );
   }
 
@@ -88,7 +89,7 @@ async function submitProductionContact(
 
   if (result.success !== true) {
     throw new Error(
-      "お問い合わせを受け付けられませんでした。"
+      copy.text006
     );
   }
 

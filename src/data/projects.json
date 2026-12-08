@@ -1,0 +1,165 @@
+[
+  {
+    "id": "portfolio-platform",
+    "slug": "toyohashi-io",
+    "thumbnail": "/images/projects/toyohashi-io.svg",
+    "summary": "経歴や使ってきた技術をまとめた個人サイト。認証や生成AI、AWSの技術検証にも使っています。",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Spring Boot",
+      "Auth0",
+      "AWS"
+    ],
+    "systemFlow": [
+      "Browser",
+      "Nginx / HTTPS",
+      "Next.js",
+      "Spring Boot"
+    ],
+    "systemDescription": "Next.js → Auth0 ／ Spring Boot → GitHub API・Gemini API。GitHub Actions → AWS STS → SSM → EC2。CloudWatchで運用状況を監視します。",
+    "title": "TOYOHASHI.io",
+    "subtitle": "個人サイト",
+    "status": "継続開発中",
+    "description": "今ご覧いただいているサイトです。経歴や使ってきた技術をまとめるために作りました。せっかくなので、Auth0やGitHub API、生成AI、AWSなどの技術を試す場所としても使っています。",
+    "facts": [
+      {
+        "label": "開発形態",
+        "value": "個人開発"
+      },
+      {
+        "label": "ホスティング",
+        "value": "AWS 東京リージョン"
+      },
+      {
+        "label": "稼働時間",
+        "value": "毎日 08:00–20:00 JST"
+      }
+    ],
+    "technologies": [
+      {
+        "title": "Frontend",
+        "items": [
+          {
+            "name": "Next.js / App Router",
+            "detail": "画面構築・サーバー側API連携"
+          },
+          {
+            "name": "TypeScript",
+            "detail": "型管理・通信データ定義"
+          },
+          {
+            "name": "React / Suspense / Hooks",
+            "detail": "UI構築・状態管理・非同期処理"
+          },
+          {
+            "name": "Tailwind CSS",
+            "detail": "スタイリング・レスポンシブ対応"
+          },
+          {
+            "name": "CSS / Web Animations",
+            "detail": "アニメーション・画面演出（requestAnimationFrame）"
+          },
+          {
+            "name": "Lucide React / React Icons",
+            "detail": "UIアイコン"
+          },
+          {
+            "name": "SVG",
+            "detail": "ベクターグラフィックス"
+          },
+          {
+            "name": "Node.js 22 / npm",
+            "detail": "実行環境・依存関係管理"
+          }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "title": "ユーザー認証",
+        "description": "Auth0によるログイン、ソーシャルログイン、MFA、セッション管理"
+      },
+      {
+        "title": "GitHub連携",
+        "description": "開発活動・リポジトリ統計の取得、集計、可視化"
+      },
+      {
+        "title": "AI Assistant / RAG",
+        "description": "知識ベースを活用したAIチャット、週間・月間の開発進捗分析"
+      },
+      {
+        "title": "CI/CD・予約デプロイ",
+        "description": "GitHub Actions、OIDC、SSMによる自動・予約デプロイ"
+      },
+      {
+        "title": "障害復旧",
+        "description": "ヘルスチェック、バックアップ、ロールバック、リトライ"
+      },
+      {
+        "title": "ログ・監視",
+        "description": "ログ管理、CloudWatchによる監視、SNS通知"
+      },
+      {
+        "title": "コスト管理",
+        "description": "EC2の稼働時間制御、AWS Budgetsによる予算管理"
+      },
+      {
+        "title": "ポートフォリオ",
+        "description": "プロフィール、スキル、制作実績、ブログ、問い合わせ"
+      },
+      {
+        "title": "共通UI・画面演出",
+        "description": "共通コンポーネント、ブランドデザイン、ローディングアニメーション"
+      }
+    ],
+    "decisions": [
+      {
+        "title": "責務分離とAPI保護",
+        "description": "UIと外部API処理を分離。NginxのみをWeb公開し、Next.jsとJava APIはループバックで接続することで、バックエンドやAPIキーの直接公開を避けています。"
+      },
+      {
+        "title": "認証情報の管理",
+        "description": "環境変数とIAMロールを利用し、GitHub Actionsには長期AWSアクセスキーを保存しない構成を採用しました。"
+      },
+      {
+        "title": "サーバー費用",
+        "description": "個人サイトなので、費用を抑えるためにEC2は1台にしています。停止中のデプロイ要求は起動後に処理します。EC2が故障するとサイト全体が停止する構成です。"
+      },
+      {
+        "title": "変更失敗への備え",
+        "description": "デプロイ前の成果物保全、正常性確認、復旧処理を設計し、隔離したテスト環境でロールバックやリトライを検証しました。強制停止など一部の異常系は今後の検証対象です。"
+      },
+      {
+        "title": "再現性とドキュメント",
+        "description": "PlantUMLによる統合シーケンス図とAWS構築・運用手順書を作成。構築、CI/CD、監視、予算管理、復旧手順を整理し、実装済みと未確認の項目を区別しています。"
+      },
+      {
+        "title": "ブランド情報の一元管理",
+        "description": "サイト名などは共通設定にまとめ、ロゴは各画面で同じコンポーネントを使っています。"
+      },
+      {
+        "title": "ユーザー体験とアクセシビリティ",
+        "description": "レスポンシブデザイン、キーボード操作時のフォーカス表示、ARIA属性、アニメーション軽減設定に対応。"
+      },
+      {
+        "title": "クライアント・サーバーの責務分離",
+        "description": "基本はサーバーコンポーネントを使い、ローディングなどブラウザで状態を持つ部分はクライアントコンポーネントにしています。"
+      }
+    ],
+    "links": [
+      {
+        "label": "Frontend Repository",
+        "href": "https://github.com/makoto-toyohashi/portfolio-frontend"
+      },
+      {
+        "label": "Backend Repository",
+        "href": "https://github.com/makoto-toyohashi/portfolio-backend"
+      },
+      {
+        "label": "開発タスク / Issues",
+        "href": "https://github.com/makoto-toyohashi/portfolio-backend/issues"
+      }
+    ]
+  }
+]

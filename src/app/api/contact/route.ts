@@ -1,3 +1,5 @@
+
+import copy from "@/data/copy/app-api-contact-route.json";
 import { NextResponse } from "next/server";
 
 /**
@@ -7,7 +9,7 @@ import { NextResponse } from "next/server";
 export async function POST() {
   return NextResponse.json(
     {
-      message: "お問い合わせ機能は現在準備中です。",
+      message: copy.text001,
     },
     {
       status: 501,

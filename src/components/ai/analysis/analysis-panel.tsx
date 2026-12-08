@@ -1,4 +1,6 @@
 "use client";
+import copy from "@/data/copy/components-ai-analysis-analysis-panel.json";
+
 
 import { useRef, useState } from "react";
 import { getReport } from "@/lib/api/ai";
@@ -18,7 +20,7 @@ export function AnalysisPanel() {
     try {
       setReport(await getReport(period));
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "取得に失敗しました。");
+      setError(cause instanceof Error ? cause.message : copy.text001);
     } finally {
       lock.current = false;
       setPending(false);
@@ -26,18 +28,18 @@ export function AnalysisPanel() {
   }
 
   return (
-    <section className="space-y-5 rounded-2xl border border-white/10 bg-slate-900 p-5">
-      <h2 className="text-xl font-semibold">AI Development Report</h2>
-      <p className="text-sm text-slate-400">公開GitHubリポジトリの活動をAIで分析します。</p>
+    <section className="space-y-5 rounded-2xl border border-[#e8dcef] bg-white p-5">
+      <h2 className="text-xl font-semibold">{copy.text002}</h2>
+      <p className="text-sm text-slate-600">{copy.text003}</p>
       <div className="flex flex-wrap gap-2">
         {(["weekly", "monthly"] as const).map(period => (
           <button key={period} disabled={pending} onClick={() => load(period)}
-            className="rounded-xl border border-sky-800 px-4 py-2 text-sm text-sky-300 disabled:opacity-50">
-            {period === "weekly" ? "直近7日間" : "直近30日間"}
+            className="rounded-xl border border-violet-400 px-4 py-2 text-sm text-violet-700 disabled:opacity-50">
+            {period === "weekly" ? copy.text004 : copy.text005}
           </button>
         ))}
       </div>
-      {pending && <p role="status" className="text-sm text-sky-300">分析中…</p>}
+      {pending && <p role="status" className="text-sm text-violet-700">{copy.text006}</p>}
       {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
       {report && <ReportView report={report} />}
     </section>
@@ -55,29 +57,29 @@ function ReportView({ report }: { report: Report }) {
 
   return (
     <div className="space-y-4">
-      <p className="text-xs text-slate-400">{format(report.from)} ～ {format(report.to)} (JST)</p>
+      <p className="text-xs text-slate-600">{format(report.from)} ～ {format(report.to)} {copy.text007}</p>
       <div className="grid grid-cols-3 gap-2">
-        {([["コミット", totals.commits], ["完了Issue", totals.issues], ["マージPR", totals.pulls]] as const).map(([label, value]) => (
-          <div key={label} className="rounded-xl bg-slate-950 p-3">
-            <p className="text-xs text-slate-400">{label}</p>
+        {([[copy.text008, totals.commits], [copy.text009, totals.issues], [copy.text010, totals.pulls]] as const).map(([label, value]) => (
+          <div key={label} className="rounded-xl bg-white p-3">
+            <p className="text-xs text-slate-600">{label}</p>
             <p className="mt-1 text-2xl font-semibold tabular-nums">{value}</p>
           </div>
         ))}
       </div>
-      <div className="rounded-xl bg-slate-800 p-4">
-        <h3 className="mb-3 font-semibold">AI分析・改善提案</h3>
+      <div className="rounded-xl bg-violet-100 p-4">
+        <h3 className="mb-3 font-semibold">{copy.text011}</h3>
         <p className="whitespace-pre-wrap break-words text-sm leading-7">{report.analysis}</p>
       </div>
-      <h3 className="font-semibold">プロジェクト別活動</h3>
+      <h3 className="font-semibold">{copy.text012}</h3>
       {report.projects.map(project => (
-        <details key={project.name} className="rounded-xl border border-white/10 p-3">
-          <summary className="cursor-pointer text-sm">{project.name} — {project.commits} commits / {project.closedIssues} issues / {project.mergedPullRequests} PRs</summary>
-          <ul className="mt-3 space-y-2 text-xs text-slate-400">
+        <details key={project.name} className="rounded-xl border border-[#e8dcef] p-3">
+          <summary className="cursor-pointer text-sm">{project.name} — {project.commits} {copy.text013} {project.closedIssues} {copy.text014} {project.mergedPullRequests} {copy.text015}</summary>
+          <ul className="mt-3 space-y-2 text-xs text-slate-600">
             {project.samples.map((sample, index) => <li key={index} className="break-words">{sample}</li>)}
           </ul>
         </details>
       ))}
-      <p className="text-xs text-slate-500">AIの分析は参考情報です。集計値は生産性を直接示すものではありません。</p>
+      <p className="text-xs text-slate-600">{copy.text016}</p>
     </div>
   );
 }

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -65,8 +64,8 @@ export function HeaderShell({
         motion-reduce:transition-none
         ${
           isScrolled
-            ? "border-slate-800/30 bg-slate-950/10 backdrop-blur-md shadow-lg shadow-black/2"
-            : "border-slate-800 bg-slate-950"
+            ? "border-violet-100/30 bg-white/85 backdrop-blur-md shadow-lg shadow-violet-200/2"
+            : "border-violet-100 bg-white"
         }
       `}
     >

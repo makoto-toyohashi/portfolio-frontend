@@ -1,11 +1,13 @@
+
+import copy from "@/data/copy/app-contact-page.json";
 import type { Metadata } from "next";
 
 import { ContactPage } from "@/components/contact/contact-page";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: copy.text001,
   description:
-    "お問い合わせ・案件相談・フォーム実装デモ",
+    copy.text002,
 };
 
 export default function Page() {

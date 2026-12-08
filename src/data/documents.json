@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Requirements & Planning",
+    "subtitle": "要件定義・企画",
+    "documents": [
+      "機能一覧",
+      "業務フロー",
+      "工数見積書"
+    ]
+  },
+  {
+    "title": "System Design",
+    "subtitle": "システム設計",
+    "documents": [
+      "画面設計書",
+      "画面遷移図",
+      "クラス図",
+      "シーケンス図",
+      "ER図",
+      "状態遷移図"
+    ]
+  },
+  {
+    "title": "Quality & Operation",
+    "subtitle": "品質管理・運用",
+    "documents": [
+      "テスト仕様書",
+      "リリース手順書",
+      "実装案内書"
+    ]
+  }
+]

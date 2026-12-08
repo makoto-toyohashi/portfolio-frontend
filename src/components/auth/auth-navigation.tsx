@@ -1,4 +1,5 @@
 
+import copy from "@/data/copy/components-auth-auth-navigation.json";
 import Link from "next/link";
 import { LogIn, LogOut, UserRound } from "lucide-react";
 import { auth0 } from "@/lib/auth0";
@@ -11,10 +12,10 @@ export async function AuthNavigation() {
     return (
       <Link
         href="/login"
-        className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-sky-400"
+        className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-violet-600"
       >
         <LogIn size={16} />
-        Login
+        {copy.text001}
       </Link>
     );
   }
@@ -24,18 +25,18 @@ export async function AuthNavigation() {
     <div className="flex items-center gap-3">
       <Link
         href="/account"
-        className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300 transition-colors hover:border-sky-400 hover:text-sky-400"
+        className="inline-flex items-center gap-2 rounded-lg border border-violet-100 px-4 py-2 text-sm text-slate-800 transition-colors hover:border-violet-400 hover:text-violet-700"
       >
         <UserRound size={16} />
-        Account
+        {copy.text002}
       </Link>
 
       <a
         href="/auth/logout"
-        className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300 transition-colors hover:border-red-400 hover:text-red-400"
+        className="inline-flex items-center gap-2 rounded-lg border border-violet-100 px-4 py-2 text-sm text-slate-800 transition-colors hover:border-red-400 hover:text-red-400"
       >
         <LogOut size={16} />
-        Logout
+        {copy.text003}
       </a>
     </div>
   );

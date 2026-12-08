@@ -1,18 +1,20 @@
+
+import copy from "@/data/copy/components-ai-chat-chat-message.json";
 import type { Message } from "@/hooks/use-ai-chat";
 
 export function ChatMessage({ message }: { message: Message }) {
   const user = message.role === "user";
   return (
-    <article className={`rounded-2xl p-4 ${user ? "ml-8 bg-sky-950" : "mr-8 bg-slate-800"}`}>
-      <p className="mb-2 text-xs font-semibold text-sky-300">
+    <article className={`rounded-2xl p-4 ${user ? "ml-8 bg-violet-50" : "mr-8 bg-violet-100"}`}>
+      <p className="mb-2 text-xs font-semibold text-violet-700">
         {user ? "You" : "Portfolio AI"}
       </p>
-      <p className="whitespace-pre-wrap break-words text-sm leading-7 text-slate-100">
+      <p className="whitespace-pre-wrap break-words text-sm leading-7 text-slate-800">
         {message.content}
       </p>
       {!!message.sources?.length && (
-        <div className="mt-3 border-t border-white/10 pt-3 text-xs text-slate-400">
-          検索された資料：{message.sources.join("、")}
+        <div className="mt-3 border-t border-[#e8dcef] pt-3 text-xs text-slate-600">
+          {copy.text001}{message.sources.join("、")}
         </div>
       )}
     </article>

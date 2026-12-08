@@ -1,4 +1,3 @@
-
 import { Code2 } from "lucide-react";
 import { site } from "@/config/site";
 
@@ -80,7 +79,7 @@ export function BrandLogo({
             size={config.icon}
             strokeWidth={1.8}
             aria-hidden="true"
-            className="shrink-0 text-sky-400"
+            className="shrink-0 rounded-xl bg-violet-100 p-1 text-violet-700"
           />
         )}
 
@@ -88,13 +87,13 @@ export function BrandLogo({
         <span
           className={`
             whitespace-nowrap font-bold
-            tracking-tight text-white
+            tracking-tight text-[#44344f]
             ${config.text}
           `}
         >
           {site.brandName}
 
-          <span className="text-sky-400">
+          <span className="text-violet-700">
             {site.brandSuffix}
           </span>
         </span>
@@ -106,7 +105,7 @@ export function BrandLogo({
           className="
             mt-3 text-center font-mono
             text-[10px] tracking-[0.15em]
-            text-slate-400 sm:text-xs
+            text-slate-600 sm:text-xs
           "
         >
           {site.tagline}

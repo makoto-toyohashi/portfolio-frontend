@@ -1,3 +1,6 @@
+
+import copy from "@/data/copy/app-assistant-page.json";
+import { PageHeading } from "@/components/ui/page-heading";
 import { auth0 } from "@/lib/auth0";
 import { ChatPanel } from "@/components/ai/chat/chat-panel";
 import { AnalysisPanel } from "@/components/ai/analysis/analysis-panel";
@@ -6,22 +9,19 @@ export default async function AssistantPage() {
   const session = await auth0.getSession();
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 text-slate-100">
-      <header>
-        <h1 className="text-3xl font-bold">AI Assistant</h1>
-        <p className="mt-2 text-slate-400">Gemini × RAG × GitHub</p>
-      </header>
+    <div className="w-full min-w-0 space-y-8 text-slate-800">
+      <PageHeading title={copy.text001} description={copy.text002} />
       {session ? (
-        <>
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           <ChatPanel />
           <AnalysisPanel />
-        </>
+        </div>
       ) : (
-        <section className="rounded-2xl border border-white/10 bg-slate-900 p-6">
-          <p className="mb-4 text-sm">AI機能を利用するにはログインが必要です。</p>
-          <a href="/auth/login?returnTo=%2Fassistant" className="text-sky-400 hover:underline">ログインする</a>
+        <section className="rounded-2xl border border-[#e8dcef] bg-white p-6">
+          <p className="mb-4 text-sm">{copy.text003}</p>
+          <a href="/auth/login?returnTo=%2Fassistant" className="text-violet-700 hover:underline">{copy.text004}</a>
         </section>
       )}
-    </main>
+    </div>
   );
 }

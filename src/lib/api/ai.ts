@@ -1,3 +1,5 @@
+
+import copy from "@/data/copy/lib-api-ai.json";
 import type { ChatResponse, Report, Period, Turn } from "@/types/ai";
 
 async function post<T>(path: string, body?: unknown): Promise<T> {
@@ -7,7 +9,7 @@ async function post<T>(path: string, body?: unknown): Promise<T> {
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   const data = await response.json();
-  if (!response.ok) throw new Error(data.message ?? "通信に失敗しました。");
+  if (!response.ok) throw new Error(data.message ?? copy.text001);
   return data as T;
 }
 

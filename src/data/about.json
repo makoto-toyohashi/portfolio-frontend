@@ -1,0 +1,57 @@
+{
+  "name": "豊橋 真",
+  "introduction": "普段はエンジニアをしています。休日は絵を描いたり、ゲームで遊んだり、気になったものを作ったりしています。",
+  "hobbies": [
+    "イラスト",
+    "ゲーム",
+    "個人開発"
+  ],
+  "likes": [
+    "犬",
+    "バイクツーリング",
+    "アニメ鑑賞"
+  ],
+  "dislikes": [],
+  "dailyLife": "",
+  "desk": [
+    {
+      "name": "PC",
+      "value": "Windows デスクトップPC"
+    },
+    {
+      "name": "モニター",
+      "value": "23.8インチ × 2"
+    },
+    {
+      "name": "液タブ",
+      "value": "Wacom Cintiq 16"
+    },
+    {
+      "name": "キーボード",
+      "value": "ぶいすぽキーボード"
+    },
+    {
+      "name": "マウス",
+      "value": "logicool G502X"
+    },
+    {
+      "name": "マイク",
+      "value": "Focusrite Scarlett Studio"
+    },
+    {
+      "name": "オーディオインターフェース",
+      "value": " Scarlett 2i2"
+    },
+    {
+      "name": "デスク・チェア",
+      "value": "L字デスク・チェア"
+    }
+  ],
+  "software": [
+    "VS Code",
+    "CLIP STUDIO PAINT",
+    "Discord",
+    "Unity",
+    "Blender"
+  ]
+}

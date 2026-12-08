@@ -1,3 +1,5 @@
+
+import copy from "@/data/copy/components-github-dashboard-view.json";
 import type { GithubDashboard } from "@/types/github-dashboard";
 
 /**
@@ -29,17 +31,17 @@ interface DashboardViewProps {
 
 // 言語グラフのカラーパレット
 const palette: string[] = [
-  "#38bdf8",
+  "#9570cf",
   "#f59e0b",
   "#a78bfa",
   "#34d399",
   "#f472b6",
-  "#94a3b8",
+  "#766683",
 ];
 
 // 共通パネルスタイル
 const panel =
-  "rounded-2xl border border-white/10 bg-slate-900 p-4 sm:p-6";
+  "rounded-2xl border border-[#e8dcef] bg-white p-4 sm:p-6";
 
 /**
  * 数値を日本語形式に変換
@@ -140,27 +142,27 @@ export function DashboardView({
   return (
     <section
       className="space-y-4"
-      aria-label="GitHub Dashboard"
+      aria-label={copy.text001}
     >
       {/* ========================================
           GitHub統計情報
       ======================================== */}
       <div className={panel}>
         <h2 className="text-xl font-semibold">
-          GitHub Statistics
+          {copy.text002}
         </h2>
 
-        <p className="mt-1 text-sm text-slate-400">
-          設定済みの公開リポジトリのみ
+        <p className="mt-1 text-sm text-slate-600">
+          {copy.text003}
         </p>
 
         <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
           {stats.map(([label, value]) => (
             <div
               key={label}
-              className="rounded-xl bg-slate-950/60 p-3"
+              className="rounded-xl bg-white/60 p-3"
             >
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 {label}
               </p>
 
@@ -171,7 +173,7 @@ export function DashboardView({
           ))}
         </div>
 
-        <p className="mt-3 text-xs text-slate-400">
+        <p className="mt-3 text-xs text-slate-600">
           {`Issue: Open ${data.openIssues} / Closed ${data.closedIssues}　PR: Open ${data.openPullRequests} / Closed ${data.closedPullRequests}`}
         </p>
       </div>
@@ -182,11 +184,11 @@ export function DashboardView({
         ======================================== */}
         <section className={panel}>
           <h3 className="font-semibold">
-            Commit Activity
+            {copy.text004}
           </h3>
 
-          <p className="mt-1 text-xs text-slate-400">
-            直近12暦月・デフォルトブランチ・全作者・UTC
+          <p className="mt-1 text-xs text-slate-600">
+            {copy.text005}
           </p>
 
           <div className="mt-4 overflow-x-auto">
@@ -194,12 +196,12 @@ export function DashboardView({
               viewBox="0 0 360 150"
               className="w-full min-w-[300px]"
               role="img"
-              aria-label="月別コミット数"
+              aria-label={copy.text006}
             >
               {/* グラフの基準線 */}
               <path
                 d="M8 120H352"
-                stroke="#475569"
+                stroke="#cbb9e0"
               />
 
               {/* 月別コミット数の棒グラフ */}
@@ -215,7 +217,7 @@ export function DashboardView({
                         width={19}
                         height={height}
                         rx={2}
-                        fill="#38bdf8"
+                        fill="#9570cf"
                       >
                         <title>
                           {`${m.month}: ${m.count} commits`}
@@ -226,7 +228,7 @@ export function DashboardView({
                       <text
                         x={19 + i * 29}
                         y={Math.max(12, 115 - height)}
-                        fill="#cbd5e1"
+                        fill="#655475"
                         textAnchor="middle"
                         fontSize={9}
                       >
@@ -237,7 +239,7 @@ export function DashboardView({
                       <text
                         x={19 + i * 29}
                         y={137}
-                        fill="#94a3b8"
+                        fill="#766683"
                         textAnchor="middle"
                         fontSize={9}
                       >
@@ -251,7 +253,7 @@ export function DashboardView({
           </div>
 
           {/* 集計対象期間 */}
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             {`${monthlyCommits[0]?.month ?? ""} ～ ${
               monthlyCommits.at(-1)?.month ?? ""
             }`}
@@ -263,16 +265,16 @@ export function DashboardView({
         ======================================== */}
         <section className={panel}>
           <h3 className="font-semibold">
-            Languages
+            {copy.text007}
           </h3>
 
-          <p className="mt-1 text-xs text-slate-400">
-            GitHub Languages APIのコードバイト数による割合
+          <p className="mt-1 text-xs text-slate-600">
+            {copy.text008}
           </p>
 
           {languageSegments.length === 0 ? (
-            <p className="mt-4 text-sm text-slate-400">
-              言語データがありません。
+            <p className="mt-4 text-sm text-slate-600">
+              {copy.text009}
             </p>
           ) : (
             <div className="mt-4 flex flex-wrap items-center gap-4">
@@ -281,7 +283,7 @@ export function DashboardView({
                 viewBox="0 0 120 120"
                 className="w-32 shrink-0"
                 role="img"
-                aria-label="使用言語の割合"
+                aria-label={copy.text010}
               >
                 {/* 円グラフの背景 */}
                 <circle
@@ -289,7 +291,7 @@ export function DashboardView({
                   cy={60}
                   r={43}
                   fill="none"
-                  stroke="#334155"
+                  stroke="#e8dcef"
                   strokeWidth={16}
                 />
 
@@ -338,7 +340,7 @@ export function DashboardView({
                         {segment.name}
                       </span>
 
-                      <span className="ml-auto tabular-nums text-slate-400">
+                      <span className="ml-auto tabular-nums text-slate-600">
                         {`${segment.percentage.toFixed(1)}%`}
                       </span>
                     </div>
@@ -355,18 +357,18 @@ export function DashboardView({
       ======================================== */}
       <section className={panel}>
         <h3 className="font-semibold">
-          Project Progress
+          {copy.text011}
         </h3>
 
-        <p className="mt-1 text-xs text-slate-400">
-          Issue完了率（開発工数の進捗率ではありません）
+        <p className="mt-1 text-xs text-slate-600">
+          {copy.text012}
         </p>
 
         <div className="mt-4 space-y-4">
           {/* 対象プロジェクトが存在しない場合 */}
           {projects.length === 0 && (
-            <p className="text-sm text-slate-400">
-              対象の公開リポジトリがありません。
+            <p className="text-sm text-slate-600">
+              {copy.text013}
             </p>
           )}
 
@@ -374,7 +376,7 @@ export function DashboardView({
           {projects.map((p: ProjectProgress) => (
             <article
               key={p.name}
-              className="rounded-xl border border-white/10 p-4"
+              className="rounded-xl border border-[#e8dcef] p-4"
             >
               <div className="flex flex-wrap justify-between gap-2">
                 {/* GitHubリポジトリへのリンク */}
@@ -382,7 +384,7 @@ export function DashboardView({
                   href={p.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="break-all text-sky-400 hover:underline"
+                  className="break-all text-violet-700 hover:underline"
                 >
                   {p.name}
                 </a>
@@ -390,7 +392,7 @@ export function DashboardView({
                 {/* Issue完了率 */}
                 <span className="text-sm tabular-nums">
                   {p.issueCompletionPercent === null
-                    ? "Issue未登録"
+                    ? copy.text014
                     : `${p.issueCompletionPercent.toFixed(1)}%`}
                 </span>
               </div>
@@ -398,7 +400,7 @@ export function DashboardView({
               {/* 進捗バー */}
               {p.issueCompletionPercent !== null && (
                 <div
-                  className="mt-3 h-2 overflow-hidden rounded-full bg-slate-700"
+                  className="mt-3 h-2 overflow-hidden rounded-full bg-violet-100"
                   role="progressbar"
                   aria-label={`${p.name} Issue完了率`}
                   aria-valuenow={p.issueCompletionPercent}
@@ -406,7 +408,7 @@ export function DashboardView({
                   aria-valuemax={100}
                 >
                   <div
-                    className="h-full rounded-full bg-sky-400"
+                    className="h-full rounded-full bg-violet-600"
                     style={{
                       width: `${p.issueCompletionPercent}%`,
                     }}
@@ -415,18 +417,18 @@ export function DashboardView({
               )}
 
               {/* リポジトリの統計情報 */}
-              <p className="mt-2 text-xs text-slate-400">
+              <p className="mt-2 text-xs text-slate-600">
                 {`Issue ${p.closedIssues}/${
                   p.openIssues + p.closedIssues
                 } 完了 ・ Star ${p.stars} ・ Fork ${p.forks}`}
               </p>
 
               {/* 最終Push日時 */}
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-slate-600">
                 {`最終push: ${
                   p.updatedAt
                     ? formatDate(p.updatedAt)
-                    : "なし"
+                    : copy.text015
                 }`}
               </p>
             </article>
@@ -435,7 +437,7 @@ export function DashboardView({
       </section>
 
       {/* 最終データ取得日時 */}
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-slate-600">
         {`最終取得: ${formatDate(data.fetchedAt)} JST`}
       </p>
     </section>

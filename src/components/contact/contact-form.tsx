@@ -1,5 +1,6 @@
-
 "use client";
+import copy from "@/data/copy/components-contact-contact-form.json";
+
 
 import {
   useState,
@@ -47,12 +48,12 @@ type ContactFormProps = {
 // ========================================
 
 const initialFormData: ContactFormData = {
-  name: "",
+  name: copy.text001,
   company: "",
   email: "",
   category: "",
   subject: "",
-  message: "",
+  message: copy.text001,
   consent: false,
 };
 
@@ -66,23 +67,23 @@ const categories: {
 }[] = [
   {
     value: "technical",
-    label: "技術に関するご質問",
+    label: copy.text003,
   },
   {
     value: "project",
-    label: "開発・案件のご相談",
+    label: copy.text005,
   },
   {
     value: "portfolio",
-    label: "ポートフォリオ・制作物について",
+    label: copy.text007,
   },
   {
     value: "collaboration",
-    label: "共同開発・コラボレーション",
+    label: copy.text009,
   },
   {
     value: "other",
-    label: "その他",
+    label: copy.text011,
   },
 ];
 
@@ -91,24 +92,24 @@ const categories: {
 // ========================================
 
 const inputStyle =
-  "w-full rounded-xl border border-slate-700 " +
-  "bg-slate-950/60 px-4 py-3.5 text-sm " +
-  "text-slate-200 outline-none " +
-  "placeholder:text-slate-600 " +
+  "w-full rounded-xl border border-violet-100 " +
+  "bg-white/60 px-4 py-2.5 text-sm " +
+  "text-slate-800 outline-none " +
+  "placeholder:text-slate-500 " +
   "transition-all duration-200 " +
-  "focus:border-sky-400 " +
-  "focus:ring-2 focus:ring-sky-400/20 " +
+  "focus:border-violet-400 " +
+  "focus:ring-2 focus:ring-violet-400/20 " +
   "disabled:cursor-not-allowed";
 
 const labelStyle =
-  "mb-2.5 block text-sm font-medium text-slate-200";
+  "mb-1.5 block text-sm font-medium text-slate-800";
 
 const secondaryButton =
   "inline-flex items-center justify-center gap-3 " +
-  "rounded-xl border border-slate-700 " +
-  "px-6 py-4 text-sm font-medium text-slate-300 " +
-  "transition-all hover:border-sky-400 " +
-  "hover:text-sky-400 " +
+  "rounded-xl border border-violet-100 " +
+  "px-4 py-2.5 text-sm font-medium text-slate-800 " +
+  "transition-all hover:border-violet-400 " +
+  "hover:text-violet-700 " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
 // ========================================
@@ -117,7 +118,7 @@ const secondaryButton =
 
 function RequiredMark() {
   return (
-    <span className="ml-1 text-sky-400">
+    <span className="ml-1 text-violet-700">
       *
     </span>
   );
@@ -137,7 +138,7 @@ function ErrorMessage({
   return (
     <p
       role="alert"
-      className="mt-2 flex items-center gap-2 text-xs text-red-400"
+      className="mt-2 flex items-center gap-2 text-xs text-red-700"
     >
       <AlertCircle
         size={14}
@@ -170,12 +171,12 @@ export function ContactForm({
 
   const primaryButton =
     "inline-flex items-center justify-center gap-3 " +
-    "rounded-xl px-6 py-4 text-sm font-semibold " +
+    "rounded-xl px-4 py-2.5 text-sm font-semibold " +
     "transition-all duration-200 " +
     "disabled:cursor-not-allowed disabled:opacity-50 " +
     (
       isDemo
-        ? "bg-sky-400 text-slate-950 hover:bg-sky-300"
+        ? "bg-violet-600 text-white hover:bg-violet-300"
         : "bg-emerald-400 text-emerald-950 hover:bg-emerald-300"
     );
 
@@ -230,16 +231,16 @@ export function ContactForm({
     if (!isDemo) return;
 
     setFormData({
-      name: "山田 太郎",
-      company: "サンプル株式会社",
+      name: copy.text012,
+      company: copy.text013,
       email: "sample@example.com",
       category: "technical",
-      subject: "Webアプリケーションについて",
+      subject: copy.text014,
       message:
-        "ポートフォリオを拝見しました。\n\n" +
-        "Webアプリケーションの開発について、" +
-        "技術構成やシステム設計の方法を" +
-        "お伺いしたいです。",
+        copy.text015 +
+        copy.text016 +
+        copy.text017 +
+        copy.text018,
       consent: false,
     });
 
@@ -258,23 +259,23 @@ export function ContactForm({
     // お名前
     if (!formData.name.trim()) {
       nextErrors.name =
-        "お名前を入力してください。";
+        copy.text019;
 
     } else if (formData.name.length > 100) {
       nextErrors.name =
-        "100文字以内で入力してください。";
+        copy.text020;
     }
 
     // 会社名
     if (formData.company.length > 100) {
       nextErrors.company =
-        "100文字以内で入力してください。";
+        copy.text020;
     }
 
     // メールアドレス
     if (!formData.email.trim()) {
       nextErrors.email =
-        "メールアドレスを入力してください。";
+        copy.text021;
 
     } else if (
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
@@ -282,11 +283,11 @@ export function ContactForm({
       )
     ) {
       nextErrors.email =
-        "メールアドレスの形式が正しくありません。";
+        copy.text022;
 
     } else if (formData.email.length > 254) {
       nextErrors.email =
-        "メールアドレスが長すぎます。";
+        copy.text023;
     }
 
     // お問い合わせ種別
@@ -297,7 +298,7 @@ export function ContactForm({
 
     if (!validCategory) {
       nextErrors.category =
-        "お問い合わせ種別を選択してください。";
+        copy.text024;
 
     } else if (
       formData.category === "project" &&
@@ -305,34 +306,34 @@ export function ContactForm({
       !acceptingProjects
     ) {
       nextErrors.category =
-        "現在、新規案件は受け付けておりません。";
+        copy.text025;
     }
 
     // 件名
     if (!formData.subject.trim()) {
       nextErrors.subject =
-        "件名を入力してください。";
+        copy.text026;
 
     } else if (formData.subject.length > 100) {
       nextErrors.subject =
-        "100文字以内で入力してください。";
+        copy.text020;
     }
 
     // お問い合わせ内容
     if (!formData.message.trim()) {
       nextErrors.message =
-        "お問い合わせ内容を入力してください。";
+        copy.text027;
 
     } else if (formData.message.length > 3000) {
       nextErrors.message =
-        "3000文字以内で入力してください。";
+        copy.text028;
     }
 
     // 同意確認
     if (!formData.consent) {
       nextErrors.consent = isDemo
-        ? "デモ機能の注意事項をご確認ください。"
-        : "個人情報の取り扱いへの同意が必要です。";
+        ? copy.text029
+        : copy.text030;
     }
 
     setErrors(nextErrors);
@@ -425,8 +426,8 @@ export function ContactForm({
 
       setSubmitError(
         isDemo
-          ? "デモ処理中にエラーが発生しました。"
-          : "お問い合わせの送信に失敗しました。もう一度お試しください。"
+          ? copy.text031
+          : copy.text032
       );
 
     } finally {
@@ -458,19 +459,19 @@ export function ContactForm({
 
   const confirmationItems = [
     {
-      label: "お名前",
+      label: copy.text033,
       value: formData.name,
     },
     {
-      label: "会社名・所属",
-      value: formData.company || "未入力",
+      label: copy.text034,
+      value: formData.company || copy.text035,
     },
     {
-      label: "メールアドレス",
+      label: copy.text036,
       value: formData.email,
     },
     {
-      label: "お問い合わせ種別",
+      label: copy.text037,
       value:
         categories.find(
           (category) =>
@@ -478,11 +479,11 @@ export function ContactForm({
         )?.label || "",
     },
     {
-      label: "件名",
+      label: copy.text038,
       value: formData.subject,
     },
     {
-      label: "お問い合わせ内容",
+      label: copy.text039,
       value: formData.message,
     },
   ];
@@ -499,7 +500,7 @@ export function ContactForm({
   // ========================================
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
 
       {/* ==================================
           現在のモード表示
@@ -508,7 +509,7 @@ export function ContactForm({
       <div
         className={`flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4 ${
           isDemo
-            ? "border-sky-500/30 bg-sky-500/5"
+            ? "border-violet-400/30 bg-violet-600/5"
             : canSubmit
               ? "border-emerald-500/30 bg-emerald-500/5"
               : "border-amber-500/30 bg-amber-500/5"
@@ -520,37 +521,37 @@ export function ContactForm({
           {isDemo ? (
             <FlaskConical
               size={23}
-              className="text-sky-400"
+              className="text-violet-700"
             />
           ) : (
             <Send
               size={23}
               className={
                 canSubmit
-                  ? "text-emerald-400"
-                  : "text-amber-400"
+                  ? "text-emerald-700"
+                  : "text-amber-800"
               }
             />
           )}
 
           <div>
 
-            <p className="font-mono text-[10px] tracking-widest text-slate-500">
-              CURRENT MODE
+            <p className="font-mono text-[10px] tracking-widest text-slate-600">
+              {copy.text040}
             </p>
 
             <p
               className={`mt-1 text-sm font-bold ${
                 isDemo
-                  ? "text-sky-400"
+                  ? "text-violet-700"
                   : canSubmit
-                    ? "text-emerald-400"
-                    : "text-amber-400"
+                    ? "text-emerald-700"
+                    : "text-amber-800"
               }`}
             >
               {isDemo
-                ? "デモモード"
-                : "本番モード"}
+                ? copy.text041
+                : copy.text042}
             </p>
 
           </div>
@@ -560,17 +561,17 @@ export function ContactForm({
         <span
           className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
             isDemo
-              ? "border-sky-500/20 bg-sky-500/10 text-sky-400"
+              ? "border-violet-400/20 bg-violet-600/10 text-violet-700"
               : canSubmit
-                ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
-                : "border-amber-500/20 bg-amber-500/10 text-amber-400"
+                ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-700"
+                : "border-amber-500/20 bg-amber-500/10 text-amber-800"
           }`}
         >
           {isDemo
-            ? "疑似送信"
+            ? copy.text043
             : canSubmit
-              ? "実際の送信"
-              : "送信機能準備中"}
+              ? copy.text044
+              : copy.text045}
         </span>
 
       </div>
@@ -580,11 +581,11 @@ export function ContactForm({
       ================================== */}
 
       <ol
-        aria-label="フォームの進行状況"
+        aria-label={copy.text046}
         className="flex items-center"
       >
 
-        {["入力", "確認", "完了"].map(
+        {[copy.text047, copy.text048, copy.text049].map(
           (label, index) => {
 
             const active =
@@ -609,12 +610,12 @@ export function ContactForm({
                 <div className="flex shrink-0 flex-col items-center gap-2">
 
                   <span
-                    className={`flex h-10 w-10 items-center justify-center rounded-full border font-mono text-sm transition-all ${
+                    className={`flex h-8 w-8 items-center justify-center rounded-full border font-mono text-sm transition-all ${
                       active
                         ? isDemo
-                          ? "border-sky-400 bg-sky-500/10 text-sky-400"
-                          : "border-emerald-400 bg-emerald-500/10 text-emerald-400"
-                        : "border-slate-700 bg-slate-900 text-slate-500"
+                          ? "border-violet-400 bg-violet-600/10 text-violet-700"
+                          : "border-emerald-400 bg-emerald-500/10 text-emerald-700"
+                        : "border-violet-100 bg-white text-slate-600"
                     }`}
                   >
 
@@ -630,9 +631,9 @@ export function ContactForm({
                     className={`text-xs ${
                       active
                         ? isDemo
-                          ? "text-sky-400"
-                          : "text-emerald-400"
-                        : "text-slate-500"
+                          ? "text-violet-700"
+                          : "text-emerald-700"
+                        : "text-slate-600"
                     }`}
                   >
                     {label}
@@ -645,9 +646,9 @@ export function ContactForm({
                     className={`mx-4 mb-6 h-px flex-1 ${
                       completed
                         ? isDemo
-                          ? "bg-sky-400"
+                          ? "bg-violet-600"
                           : "bg-emerald-400"
-                        : "bg-slate-800"
+                        : "bg-violet-100"
                     }`}
                   />
                 )}
@@ -675,31 +676,31 @@ export function ContactForm({
             <CheckCircle2
               size={48}
               strokeWidth={1.5}
-              className="text-emerald-400"
+              className="text-emerald-700"
             />
 
           </div>
 
-          <p className="mt-8 font-mono text-xs tracking-widest text-emerald-400">
+          <p className="mt-8 font-mono text-xs tracking-widest text-emerald-700">
             {isDemo ? "DEMO SUCCESS" : "SUCCESS"}
           </p>
 
-          <h3 className="mt-4 text-3xl font-bold text-white">
+          <h3 className="mt-4 text-3xl font-bold text-[#44344f]">
             {isDemo
               ? "Demo Completed."
               : "Message Sent."}
           </h3>
 
-          <p className="mt-5 text-sm font-medium text-slate-200">
+          <p className="mt-3 text-sm font-medium text-slate-800">
             {isDemo
-              ? "お問い合わせフォームのデモが完了しました。"
-              : "お問い合わせを受け付けました。"}
+              ? copy.text050
+              : copy.text051}
           </p>
 
-          <p className="mx-auto mt-4 max-w-md text-sm leading-8 text-slate-400">
+          <p className="mx-auto mt-4 max-w-md text-sm leading-8 text-slate-600">
             {isDemo
-              ? "入力された情報は外部に送信・保存されていません。デモをご体験いただきありがとうございます。"
-              : "お問い合わせ内容を確認のうえ、順次返信いたします。"}
+              ? copy.text052
+              : copy.text053}
           </p>
 
           <button
@@ -708,7 +709,7 @@ export function ContactForm({
             className={`${secondaryButton} mt-8`}
           >
             <ArrowLeft size={17} />
-            フォームに戻る
+            {copy.text054}
           </button>
 
         </div>
@@ -719,16 +720,16 @@ export function ContactForm({
             確認画面
         ================================== */
 
-        <div className="space-y-6">
+        <div className="space-y-4">
 
           <div>
 
-            <h3 className="text-xl font-bold text-white">
-              Confirm Your Message.
+            <h3 className="text-xl font-bold text-[#44344f]">
+              {copy.text055}
             </h3>
 
-            <p className="mt-3 text-sm leading-7 text-slate-400">
-              入力内容をご確認ください。
+            <p className="mt-3 text-sm leading-6 text-slate-600">
+              {copy.text056}
             </p>
 
           </div>
@@ -736,9 +737,9 @@ export function ContactForm({
           {/* 送信前の注意事項 */}
 
           <div
-            className={`flex items-start gap-3 rounded-xl border p-4 text-xs leading-7 ${
+            className={`flex items-start gap-3 rounded-xl border p-4 text-xs leading-6 ${
               isDemo
-                ? "border-sky-500/20 bg-sky-500/5 text-sky-300"
+                ? "border-violet-400/20 bg-violet-600/5 text-violet-700"
                 : "border-emerald-500/20 bg-emerald-500/5 text-emerald-300"
             }`}
           >
@@ -749,27 +750,27 @@ export function ContactForm({
             />
 
             {isDemo
-              ? "デモモードで動作しています。実際の情報送信は行われません。"
-              : "送信ボタンを押すと、入力された情報が実際にサーバーへ送信されます。"}
+              ? copy.text057
+              : copy.text058}
 
           </div>
 
           {/* 入力内容一覧 */}
 
-          <dl className="divide-y divide-slate-800 overflow-hidden rounded-xl border border-slate-800">
+          <dl className="divide-y divide-violet-100 overflow-hidden rounded-xl border border-violet-100">
 
             {confirmationItems.map((item) => (
 
               <div
                 key={item.label}
-                className="grid gap-3 bg-slate-950/30 p-5 sm:grid-cols-[140px_1fr]"
+                className="grid gap-3 bg-white/30 p-3 sm:grid-cols-[140px_1fr]"
               >
 
-                <dt className="text-xs text-slate-400">
+                <dt className="text-xs text-slate-600">
                   {item.label}
                 </dt>
 
-                <dd className="min-w-0 whitespace-pre-wrap break-words text-sm leading-7 text-slate-200">
+                <dd className="min-w-0 whitespace-pre-wrap break-words text-sm leading-6 text-slate-800">
                   {item.value}
                 </dd>
 
@@ -785,7 +786,7 @@ export function ContactForm({
 
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-xl border border-red-500/20 bg-red-500/5 p-4 text-sm leading-7 text-red-400"
+              className="flex items-start gap-3 rounded-xl border border-red-500/20 bg-red-500/5 p-4 text-sm leading-6 text-red-700"
             >
 
               <AlertCircle
@@ -810,7 +811,7 @@ export function ContactForm({
               className={secondaryButton}
             >
               <ArrowLeft size={17} />
-              入力内容を修正
+              {copy.text059}
             </button>
 
             <button
@@ -831,8 +832,8 @@ export function ContactForm({
                   />
 
                   {isDemo
-                    ? "デモ処理中..."
-                    : "送信中..."}
+                    ? copy.text060
+                    : copy.text061}
                 </>
 
               ) : (
@@ -841,8 +842,8 @@ export function ContactForm({
                   <Send size={18} />
 
                   {isDemo
-                    ? "デモ送信する"
-                    : "お問い合わせを送信する"}
+                    ? copy.text062
+                    : copy.text063}
                 </>
 
               )}
@@ -862,30 +863,28 @@ export function ContactForm({
         <form
           onSubmit={handleConfirm}
           noValidate
-          className="space-y-7"
+          className="space-y-4"
         >
 
           {/* 本番機能が無効な場合 */}
 
           {!canSubmit && (
 
-            <div className="flex items-start gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-5">
+            <div className="flex items-start gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3">
 
               <AlertCircle
                 size={22}
-                className="mt-0.5 shrink-0 text-amber-400"
+                className="mt-0.5 shrink-0 text-amber-800"
               />
 
               <div>
 
-                <h3 className="text-sm font-semibold text-amber-400">
-                  お問い合わせ機能は準備中です。
+                <h3 className="text-sm font-semibold text-amber-800">
+                  {copy.text064}
                 </h3>
 
-                <p className="mt-3 text-xs leading-7 text-slate-400">
-                  現在、実際のお問い合わせは送信できません。
-                  デモモードに切り替えることで、
-                  フォームの操作をご体験いただけます。
+                <p className="mt-3 text-xs leading-6 text-slate-600">
+                  {copy.text065}
                 </p>
 
               </div>
@@ -898,36 +897,35 @@ export function ContactForm({
 
           {isDemo && (
 
-            <div className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-5">
+            <div className="rounded-xl border border-violet-400/20 bg-violet-600/5 p-3">
 
               <div className="flex items-center gap-2">
 
                 <FlaskConical
                   size={17}
-                  className="text-sky-400"
+                  className="text-violet-700"
                 />
 
-                <p className="font-mono text-xs tracking-widest text-sky-400">
-                  QUICK DEMO
+                <p className="font-mono text-xs tracking-widest text-violet-700">
+                  {copy.text066}
                 </p>
 
               </div>
 
-              <h3 className="mt-4 text-sm font-semibold text-white">
-                サンプルデータで体験する
+              <h3 className="mt-4 text-sm font-semibold text-[#44344f]">
+                {copy.text067}
               </h3>
 
-              <p className="mt-2 text-xs leading-7 text-slate-400">
-                サンプルデータを自動入力して、
-                フォームの動作を確認できます。
+              <p className="mt-2 text-xs leading-6 text-slate-600">
+                {copy.text068}
               </p>
 
               <button
                 type="button"
                 onClick={fillSampleData}
-                className="mt-4 rounded-lg border border-sky-500/30 bg-sky-500/10 px-4 py-2.5 text-xs font-medium text-sky-400 transition-colors hover:bg-sky-500/20"
+                className="mt-4 rounded-lg border border-violet-400/30 bg-violet-600/10 px-4 py-2.5 text-xs font-medium text-violet-700 transition-colors hover:bg-violet-600/20"
               >
-                サンプルデータを入力
+                {copy.text069}
               </button>
 
             </div>
@@ -940,12 +938,12 @@ export function ContactForm({
 
           <fieldset
             disabled={!canSubmit || isSubmitting}
-            className="min-w-0 space-y-7 disabled:opacity-50"
+            className="min-w-0 space-y-4 disabled:opacity-50"
           >
 
             {/* お名前・会社名 */}
 
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
 
               {/* お名前 */}
 
@@ -955,7 +953,7 @@ export function ContactForm({
                   htmlFor="name"
                   className={labelStyle}
                 >
-                  お名前
+                  {copy.text033}
                   <RequiredMark />
                 </label>
 
@@ -975,7 +973,7 @@ export function ContactForm({
                       event.target.value
                     )
                   }
-                  placeholder="山田 太郎"
+                  placeholder={copy.text012}
                   aria-invalid={
                     Boolean(errors.name)
                   }
@@ -996,10 +994,10 @@ export function ContactForm({
                   htmlFor="company"
                   className={labelStyle}
                 >
-                  会社名・所属
+                  {copy.text034}
 
-                  <span className="ml-2 text-xs font-normal text-slate-500">
-                    任意
+                  <span className="ml-2 text-xs font-normal text-slate-600">
+                    {copy.text070}
                   </span>
 
                 </label>
@@ -1021,7 +1019,7 @@ export function ContactForm({
                       event.target.value
                     )
                   }
-                  placeholder="株式会社〇〇"
+                  placeholder={copy.text071}
                   aria-invalid={
                     Boolean(errors.company)
                   }
@@ -1036,6 +1034,7 @@ export function ContactForm({
 
             </div>
 
+            <div className="grid gap-3 sm:grid-cols-2">
             {/* メールアドレス */}
 
             <div>
@@ -1044,7 +1043,7 @@ export function ContactForm({
                 htmlFor="email"
                 className={labelStyle}
               >
-                メールアドレス
+                {copy.text036}
                 <RequiredMark />
               </label>
 
@@ -1064,7 +1063,7 @@ export function ContactForm({
                     event.target.value
                   )
                 }
-                placeholder="sample@example.com"
+                placeholder={copy.text072}
                 aria-invalid={
                   Boolean(errors.email)
                 }
@@ -1085,7 +1084,7 @@ export function ContactForm({
                 htmlFor="category"
                 className={labelStyle}
               >
-                お問い合わせ種別
+                {copy.text037}
                 <RequiredMark />
               </label>
 
@@ -1104,11 +1103,11 @@ export function ContactForm({
                 aria-invalid={
                   Boolean(errors.category)
                 }
-                className={`${inputStyle} cursor-pointer [color-scheme:dark]`}
+                className={`${inputStyle} cursor-pointer [color-scheme:light]`}
               >
 
                 <option value="" disabled>
-                  選択してください
+                  {copy.text073}
                 </option>
 
                 {categories.map((category) => {
@@ -1129,7 +1128,7 @@ export function ContactForm({
                       {category.label}
 
                       {disabled
-                        ? "（受付停止中）"
+                        ? copy.text074
                         : ""}
 
                     </option>
@@ -1145,6 +1144,7 @@ export function ContactForm({
 
             </div>
 
+            </div>
             {/* 件名 */}
 
             <div>
@@ -1153,7 +1153,7 @@ export function ContactForm({
                 htmlFor="subject"
                 className={labelStyle}
               >
-                件名
+                {copy.text038}
                 <RequiredMark />
               </label>
 
@@ -1170,7 +1170,7 @@ export function ContactForm({
                     event.target.value
                   )
                 }
-                placeholder="お問い合わせの件名"
+                placeholder={copy.text075}
                 aria-invalid={
                   Boolean(errors.subject)
                 }
@@ -1191,7 +1191,7 @@ export function ContactForm({
                 htmlFor="message"
                 className={labelStyle}
               >
-                お問い合わせ内容
+                {copy.text039}
                 <RequiredMark />
               </label>
 
@@ -1199,7 +1199,7 @@ export function ContactForm({
                 id="message"
                 name="message"
                 required
-                rows={8}
+                rows={4}
                 maxLength={3000}
                 value={formData.message}
                 onChange={(event) =>
@@ -1208,11 +1208,11 @@ export function ContactForm({
                     event.target.value
                   )
                 }
-                placeholder="お問い合わせ内容をご入力ください。"
+                placeholder={copy.text076}
                 aria-invalid={
                   Boolean(errors.message)
                 }
-                className={`${inputStyle} min-h-48 resize-y leading-7`}
+                className={`${inputStyle} min-h-28 resize-y leading-6`}
               />
 
               <div className="mt-2 flex items-start justify-between gap-3">
@@ -1221,7 +1221,7 @@ export function ContactForm({
                   message={errors.message}
                 />
 
-                <p className="ml-auto shrink-0 font-mono text-xs text-slate-500">
+                <p className="ml-auto shrink-0 font-mono text-xs text-slate-600">
                   {formData.message.length.toLocaleString()}
                   {" / 3,000"}
                 </p>
@@ -1232,7 +1232,7 @@ export function ContactForm({
 
             {/* 注意事項・同意 */}
 
-            <div className="rounded-xl border border-slate-800 bg-slate-950/40 p-5">
+            <div className="rounded-xl border border-violet-100 bg-white/40 p-3">
 
               <div className="flex items-center gap-2">
 
@@ -1240,30 +1240,30 @@ export function ContactForm({
                   size={18}
                   className={
                     isDemo
-                      ? "text-sky-400"
-                      : "text-emerald-400"
+                      ? "text-violet-700"
+                      : "text-emerald-700"
                   }
                 />
 
-                <h3 className="text-sm font-medium text-slate-200">
+                <h3 className="text-sm font-medium text-slate-800">
 
                   {isDemo
-                    ? "デモ機能について"
-                    : "個人情報の取り扱いについて"}
+                    ? copy.text077
+                    : copy.text078}
 
                 </h3>
 
               </div>
 
-              <p className="mt-3 text-xs leading-7 text-slate-400">
+              <p className="mt-3 text-xs leading-6 text-slate-600">
 
                 {isDemo
-                  ? "本フォームはポートフォリオ用のデモ機能です。入力情報の外部送信・永続化は行いません。実際の個人情報や機密情報は入力しないでください。"
-                  : "ご入力いただいた個人情報は、お問い合わせへの回答および必要な連絡を行う目的で使用します。パスワードなどの機密情報は入力しないでください。"}
+                  ? copy.text079
+                  : copy.text080}
 
               </p>
 
-              <label className="mt-5 flex cursor-pointer items-start gap-3 border-t border-slate-800 pt-5">
+              <label className="mt-3 flex cursor-pointer items-start gap-3 border-t border-violet-100 pt-3">
 
                 <input
                   type="checkbox"
@@ -1286,11 +1286,11 @@ export function ContactForm({
                   }`}
                 />
 
-                <span className="text-sm leading-6 text-slate-300">
+                <span className="text-sm leading-6 text-slate-800">
 
                   {isDemo
-                    ? "デモ機能の注意事項を確認しました"
-                    : "個人情報の取り扱いに同意する"}
+                    ? copy.text081
+                    : copy.text082}
 
                   <RequiredMark />
 
@@ -1319,8 +1319,8 @@ export function ContactForm({
           >
 
             {canSubmit
-              ? "入力内容を確認する"
-              : "送信機能は準備中です"}
+              ? copy.text083
+              : copy.text084}
 
             <ArrowRight size={18} />
 

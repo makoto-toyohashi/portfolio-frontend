@@ -1,0 +1,13 @@
+{
+  "title": "Skills",
+  "metadataDescription": "使用技術・職務経歴・開発経験",
+  "description": "使用技術・職務経歴",
+  "languagesHeading": "プログラミング言語",
+  "toolsHeading": "フレームワーク・ツール",
+  "phasesHeading": "経験のある開発工程",
+  "engineeringHeading": "経験のある業務",
+  "documentsHeading": "作成した設計資料",
+  "careerHeading": "職務経歴",
+  "responsibilitiesLabel": "担当業務",
+  "phaseSeparator": "・"
+}

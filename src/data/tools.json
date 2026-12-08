@@ -1,0 +1,77 @@
+[
+  [
+    "フロントエンド開発",
+    [
+      "React",
+      "Next.js",
+      "AngularJS",
+      "MUI",
+      "React Router",
+      "HTML",
+      "CSS",
+      "Tailwind CSS"
+    ]
+  ],
+  [
+    "バックエンド開発",
+    [
+      "Spring Boot",
+      "Laravel",
+      "Phalcon",
+      "ASP.NET",
+      "Node.js",
+      "REST API"
+    ]
+  ],
+  [
+    "データベース・検索基盤",
+    [
+      "MySQL",
+      "PostgreSQL",
+      "SQL",
+      "Apache Solr"
+    ]
+  ],
+  [
+    "クラウド・インフラストラクチャ",
+    [
+      "AWS",
+      "Amazon EC2",
+      "Amazon RDS",
+      "Amazon SES",
+      "Docker",
+      "Linux",
+      "Nginx",
+      "Apache Tomcat"
+    ]
+  ],
+  [
+    "認証基盤・セキュリティ",
+    [
+      "Auth0",
+      "OAuth 2.0",
+      "OpenID Connect",
+      "SSO",
+      "JWT",
+      "M2M"
+    ]
+  ],
+  [
+    "開発ツール・バージョン管理",
+    [
+      "Git",
+      "GitHub",
+      "GitLab",
+      "AWS CodeCommit",
+      "Figma",
+      "VS Code"
+    ]
+  ],
+  [
+    "ゲーム開発",
+    [
+      "Unity",
+      "UdonSharp"
+    ]
+  ]
+]

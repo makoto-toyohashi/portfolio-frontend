@@ -1,0 +1,18 @@
+{
+  "text001": "取得に失敗しました。",
+  "text002": "AI Development Report",
+  "text003": "公開GitHubリポジトリの活動をAIで分析します。",
+  "text004": "直近7日間",
+  "text005": "直近30日間",
+  "text006": "分析中…",
+  "text007": "(JST)",
+  "text008": "コミット",
+  "text009": "完了Issue",
+  "text010": "マージPR",
+  "text011": "AI分析・改善提案",
+  "text012": "プロジェクト別活動",
+  "text013": "commits /",
+  "text014": "issues /",
+  "text015": "PRs",
+  "text016": "AIの分析は参考情報です。集計値は生産性を直接示すものではありません。"
+}

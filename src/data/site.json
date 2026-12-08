@@ -1,0 +1,43 @@
+{
+  "name": "TOYOHASHI.io",
+  "brandName": "TOYOHASHI",
+  "brandSuffix": ".io",
+  "tagline": "Engineer / Portfolio",
+  "description": "豊橋 真のポートフォリオ。職務経歴、使用技術、個人開発の紹介。",
+  "url": "https://toyohashi-portfolio.duckdns.org",
+  "github": "https://github.com/makoto-toyohashi",
+  "navigation": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "href": "/about",
+      "label": "About"
+    },
+    {
+      "href": "/works",
+      "label": "Works"
+    },
+    {
+      "href": "/projects",
+      "label": "Projects"
+    },
+    {
+      "href": "/skills",
+      "label": "Skills"
+    },
+    {
+      "href": "/blog",
+      "label": "Blog"
+    },
+    {
+      "href": "/assistant",
+      "label": "AI Assistant"
+    },
+    {
+      "href": "/contact",
+      "label": "Contact"
+    }
+  ]
+}

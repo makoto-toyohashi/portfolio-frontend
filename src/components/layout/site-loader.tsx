@@ -1,5 +1,6 @@
-
 "use client";
+import copy from "@/data/copy/components-layout-site-loader.json";
+
 
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/ui/brand-logo";
@@ -109,11 +110,11 @@ export function SiteLoader() {
   return (
     <div
       role="status"
-      aria-label="サイトを読み込んでいます"
+      aria-label={copy.text001}
       className={`
         fixed inset-0 z-[9999]
         flex items-center justify-center
-        overflow-hidden bg-[#080e19]
+        overflow-hidden bg-[#fffcff]
         transition-opacity duration-500
         motion-reduce:transition-none
         ${
@@ -132,7 +133,7 @@ export function SiteLoader() {
         aria-hidden="true"
         className="
           pointer-events-none absolute inset-0
-          bg-[linear-gradient(rgba(56,189,248,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(56,189,248,0.035)_1px,transparent_1px)]
+          bg-[linear-gradient(rgba(167,139,250,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(167,139,250,0.035)_1px,transparent_1px)]
           bg-[size:48px_48px]
           [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]
         "
@@ -144,7 +145,7 @@ export function SiteLoader() {
         className="
           pointer-events-none absolute
           h-96 w-96 rounded-full
-          bg-sky-500/10 blur-[120px]
+          bg-violet-600/10 blur-[120px]
         "
       />
 
@@ -176,7 +177,7 @@ export function SiteLoader() {
             className="
               h-[2px] w-full
               overflow-hidden rounded-full
-              bg-slate-800
+              bg-violet-100
             "
           >
             {/* プログレスバー本体 */}
@@ -184,8 +185,8 @@ export function SiteLoader() {
               className="
                 h-full rounded-full
                 bg-gradient-to-r
-                from-sky-400 via-blue-400 to-indigo-400
-                shadow-[0_0_12px_rgba(56,189,248,0.8)]
+                from-violet-600 via-violet-600 to-violet-600
+                shadow-[0_0_12px_rgba(167,139,250,0.8)]
               "
               style={{
                 width: `${progress}%`,
@@ -199,7 +200,7 @@ export function SiteLoader() {
             className="
               mt-4 flex items-center justify-between
               font-mono text-[10px]
-              tracking-widest text-slate-400
+              tracking-widest text-slate-600
             "
           >
             <span>
@@ -208,7 +209,7 @@ export function SiteLoader() {
                 : "INITIALIZING..."}
             </span>
 
-            <span className="text-sky-400">
+            <span className="text-violet-700">
               {progress}%
             </span>
           </div>
@@ -225,10 +226,10 @@ export function SiteLoader() {
         <p
           className="
             font-mono text-[10px]
-            tracking-[0.25em] text-slate-500
+            tracking-[0.25em] text-slate-600
           "
         >
-          SOFTWARE ENGINEER PORTFOLIO
+          {copy.text002}
         </p>
       </div>
 

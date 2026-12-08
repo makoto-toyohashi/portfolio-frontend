@@ -1,4 +1,6 @@
 "use client";
+import copy from "@/data/copy/hooks-use-ai-chat.json";
+
 
 import { useRef, useState } from "react";
 import { sendChat } from "@/lib/api/ai";
@@ -30,7 +32,7 @@ export function useAiChat() {
       ]);
       return true;
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "通信に失敗しました。");
+      setError(cause instanceof Error ? cause.message : copy.text001);
       return false;
     } finally {
       lock.current = false;

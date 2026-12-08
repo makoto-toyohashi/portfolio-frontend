@@ -1,0 +1,8 @@
+{
+  "defaultMode": "demo",
+  "productionEnabled": false,
+  "acceptingProjects": false,
+  "github": "https://github.com/makoto-toyohashi",
+  "endpoint": "/api/contact",
+  "demoDelay": 1000
+}
